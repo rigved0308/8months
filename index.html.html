@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+GITHUB PAGES STRUCTURE
+/
+├── index.html
+├── december.jpg
+├── january.jpg
+├── february.jpg
+├── march.jpg
+├── april.jpg
+├── may.jpg
+├── june.jpg
+├── august.jpg
+├── booth1.jpg
+├── booth2.jpg
+├── booth3.jpg
+├── booth4.jpg
+├── booth5.jpg
+├── booth6.jpg
+├── booth7.jpg
+└── booth8.jpg
+-->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Eight Chapters — For Pigguuu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap');
+
+:root{
+  --ink:#171221;
+  --paper:#f7f1ff;
+  --paper2:#e9ddff;
+  --lavender:#a875d8;
+  --lavender-dark:#70459b;
+  --lavender-soft:#d9c3f2;
+  --muted:#756b82;
+  --line:rgba(49,32,67,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#171221;color:var(--ink);font-family:Inter,sans-serif}
+.page{max-width:1050px;margin:auto;background:var(--paper);min-height:100vh;overflow:hidden}
+.cover{min-height:100vh;display:grid;place-items:center;padding:50px 35px;position:relative;background:
+linear-gradient(rgba(244,238,231,.86),rgba(244,238,231,.92)),url('photo-cover.jpg') center/cover}
+.cover-inner{text-align:center;max-width:820px}
+.issue{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--lavender-dark);margin-bottom:24px}
+.cover h1{font-family:"DM Serif Display",serif;font-size:clamp(4rem,12vw,9rem);line-height:.82;font-weight:400}
+.cover h1 em{color:var(--lavender-dark);text-shadow:0 8px 28px rgba(112,69,155,.18)}
+.cover .deck{font-family:"Playfair Display",serif;font-size:clamp(1.1rem,2.5vw,1.7rem);margin:30px auto;max-width:600px;line-height:1.5}
+.cover .date{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+.scroll{position:absolute;bottom:28px;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+
+.contents{padding:80px 8%;border-bottom:1px solid var(--line)}
+.kicker{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--lavender-dark);margin-bottom:16px}
+.contents h2,.chapter h2,.letter h2,.photobooth h2{font-family:"DM Serif Display",serif;font-weight:400}
+.contents h2{font-size:3rem;margin-bottom:30px}
+.contents-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 35px}
+.contents-grid div{padding:15px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:13px}
+.contents-grid span:first-child{font-family:"Playfair Display",serif;font-size:17px}
+
+.chapter{padding:90px 7%;border-bottom:1px solid var(--line);position:relative}
+.chapter:nth-of-type(odd){background:#f7f1ff}
+.chapter:nth-of-type(even){background:#eee3fb}
+.chapter-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:40px}
+.chapter-number{font-size:72px;line-height:.8;color:rgba(168,117,216,.18);font-weight:600}
+.chapter h2{font-size:clamp(2.5rem,6vw,5rem);line-height:.95}
+.chapter-date{text-align:right;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.7}
+.chapter-body{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center}
+.chapter:nth-of-type(even) .chapter-body{grid-template-columns:.95fr 1.05fr}
+.chapter:nth-of-type(even) .photo{order:-1}
+.message{font-family:"Playfair Display",serif;font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.75}
+.message strong{color:var(--lavender-dark);font-weight:500}
+.photo{aspect-ratio:4/5;background:#ded2c8;overflow:hidden;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo::after{content:"PHOTO " attr(data-num);position:absolute;left:14px;bottom:12px;color:white;font-size:9px;letter-spacing:.2em;text-shadow:0 1px 5px #000}
+.caption{margin-top:10px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.pullquote{margin-top:40px;border-left:2px solid var(--lavender-dark);padding-left:18px;font-family:"Playfair Display",serif;font-style:italic;font-size:18px;color:#654b79}
+
+.letter{padding:110px 12%;text-align:center;background:var(--paper2)}
+.letter h2{font-size:clamp(3rem,7vw,6rem);line-height:.9;margin-bottom:35px}
+.letter p{max-width:720px;margin:0 auto 20px;font-family:"Playfair Display",serif;font-size:18px;line-height:1.9}
+.signature{margin-top:40px;font-family:"DM Serif Display",serif;font-size:28px;color:var(--lavender-dark)}
+
+.photobooth{padding:100px 7%;background:#171221;color:#f8f2ff}
+.photobooth .kicker{color:#c9a2ee}
+.photobooth h2{font-size:clamp(3.5rem,8vw,7rem);line-height:.85;margin-bottom:20px}
+.booth-intro{max-width:620px;color:#b8abc4;font-family:"Playfair Display",serif;font-size:18px;line-height:1.6;margin-bottom:45px}
+.booth-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.snap{background:#241c2d;padding:10px 10px 28px;transform:rotate(var(--r));transition:.3s}
+.snap:hover{transform:rotate(0) translateY(-8px)}
+.snap img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#3b3048;display:block}
+.snap .label{font-family:"Playfair Display",serif;margin-top:10px;font-size:14px;text-align:center}
+.end{text-align:center;padding:70px 20px;background:#171221;border-top:1px solid #33253f;color:#b8abc4}
+.end b{display:block;font-family:"DM Serif Display",serif;color:#f8f2ff;font-size:32px;font-weight:400;margin-bottom:10px}
+.end small{letter-spacing:.2em;text-transform:uppercase;font-size:9px}
+
+
+.cake-section{
+  padding:110px 7%;background:
+  radial-gradient(circle at 50% 45%,rgba(168,117,216,.28),transparent 36%),
+  linear-gradient(145deg,#20172a,#171221 65%,#241a30);
+  color:#f8f2ff;text-align:center;overflow:hidden;
+}
+.cake-wrap{max-width:850px;margin:auto}
+.cake-section .kicker{color:#d5b4f3}
+.cake-section h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(3.5rem,8vw,7rem);line-height:.85}
+.cake-section h2 em{color:#cba5ed}
+.cake-intro{max-width:620px;margin:28px auto 0;color:#c4b8cc;font-family:"Playfair Display",serif;font-size:18px;line-height:1.6}
+.cake-stage{height:430px;display:grid;place-items:center;position:relative}
+.cake-glow{position:absolute;width:380px;height:260px;border-radius:50%;background:rgba(187,129,232,.18);filter:blur(45px)}
+.cake{width:min(72vw,390px);height:260px;position:relative;filter:drop-shadow(0 30px 30px rgba(0,0,0,.4))}
+.cake-layer{position:absolute;left:5%;width:90%;border-radius:14px 14px 20px 20px;background:linear-gradient(#caa6e8,#8f5fb7);box-shadow:inset 0 8px 15px rgba(255,255,255,.2),0 8px 0 rgba(65,35,84,.6)}
+.bottom-layer{height:105px;bottom:20px}
+.middle-layer{height:92px;bottom:83px;left:10%;width:80%}
+.top-layer{height:76px;bottom:138px;left:15%;width:70%}
+.cake-base{position:absolute;bottom:5px;left:0;width:100%;height:22px;border-radius:50%;background:#6e438e}
+.cake-top{position:absolute;z-index:4;bottom:205px;left:25%;width:50%;height:10px;border-radius:50%;background:#eee0fa}
+.cake-writing{position:absolute;z-index:8;bottom:105px;left:0;width:100%;font-family:"DM Serif Display",serif;font-size:28px;line-height:.9;color:#fff;text-shadow:0 2px 8px rgba(55,20,80,.6)}
+.cake-writing span{font-family:Inter,sans-serif;font-size:7px;letter-spacing:.18em}
+.candle{position:absolute;bottom:4px;width:12px;height:52px;border-radius:4px;background:linear-gradient(90deg,#e4c9f8,#9b6ac4);box-shadow:0 0 10px rgba(220,170,255,.5)}
+.c1{left:22%}.c2{left:47%}.c3{right:22%}
+.candle i{position:absolute;width:8px;height:13px;border-radius:50% 50% 50% 0;background:#ffdba8;top:-12px;left:2px;transform:rotate(-45deg);box-shadow:0 0 18px #ffd39b}
+.cake-btn,.open-letter{border:1px solid #b98be0;background:rgba(168,117,216,.12);color:#f4eaff;padding:15px 23px;border-radius:999px;letter-spacing:.16em;font-size:10px;cursor:pointer;transition:.3s}
+.cake-btn:hover,.open-letter:hover{background:#a875d8;color:#171221;transform:translateY(-2px)}
+.cake-message{height:0;overflow:hidden;opacity:0;transition:1s;margin-top:24px}
+.cake-message.show{height:70px;opacity:1}
+.cake-message span{display:block;font-size:9px;letter-spacing:.2em;color:#aa91bb}
+.cake-message strong{display:block;margin-top:10px;font-family:"DM Serif Display",serif;font-size:28px;color:#e1c5f7}
+
+.letter-section{
+  min-height:100vh;padding:120px 5%;background:
+  radial-gradient(circle at 50% 10%,rgba(168,117,216,.18),transparent 35%),
+  #171221;color:#171221;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.envelope{width:min(94vw,820px);height:210px;position:relative;perspective:1200px;margin-bottom:35px}
+.envelope-back{position:absolute;inset:0;background:#9a6cbd;border-radius:5px;box-shadow:0 25px 60px rgba(0,0,0,.45)}
+.letter-paper{
+  position:absolute;left:5%;width:90%;top:22px;height:180px;background:#fffdf8;
+  box-shadow:0 10px 30px rgba(0,0,0,.18);overflow:hidden;transition:1.5s cubic-bezier(.2,.8,.2,1);
+  transform:translateY(0);z-index:2;
+}
+.paper-holes{position:absolute;left:0;right:0;top:0;height:18px;background:repeating-linear-gradient(90deg,transparent 0 18px,#e8d8f2 18px 19px)}
+.paper-content{padding:34px 35px 50px;opacity:0;transition:.8s .7s}
+.paper-content h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:38px;margin-bottom:20px;color:#5e3d78}
+.paper-content p{font-family:"Playfair Display",serif;font-size:17px;line-height:1.9;margin-bottom:20px}
+.paper-content em{color:#8d59ad}
+.paper-content strong{color:#714794}
+.letter-label{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#9872ad;margin-bottom:16px}
+.letter-end{text-align:center;font-size:21px!important;color:#704794}
+.letter-sign{text-align:right;font-family:"DM Serif Display",serif;font-size:28px;color:#704794;margin-top:30px}
+.envelope-flap{
+  position:absolute;left:0;right:0;top:0;height:130px;z-index:4;
+  background:linear-gradient(145deg,#b184cf,#8d5eb0);clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;transition:1.1s cubic-bezier(.2,.8,.2,1);backface-visibility:hidden;
+}
+.envelope.open .envelope-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .letter-paper{height:calc(min(94vw,820px) * 1.22);min-height:720px;top:-40px;transform:translateY(-15px);overflow-y:auto;z-index:5}
+.envelope.open .paper-content{opacity:1}
+.open-letter{display:block}
+.letter-hint{margin-top:13px;color:#887b91;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+
+
+ .envelope{height:180px}
+ .envelope.open .letter-paper{height:calc(100vh - 70px);min-height:600px;top:-35px}
+ .paper-content{padding:28px 22px 45px}
+ .paper-content p{font-size:15px;line-height:1.75}
+ .cake-stage{height:350px}
+
+@media(max-width:720px){
+ .contents-grid{grid-template-columns:1fr}
+ .chapter{padding:65px 7%}
+ .chapter-head{align-items:start}.chapter-number{font-size:50px}
+ .chapter-body,.chapter:nth-of-type(even) .chapter-body{grid-template-columns:1fr;gap:28px}
+ .chapter:nth-of-type(even) .photo{order:0}
+ .photo{aspect-ratio:4/5}
+ .booth-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* CAKE CELEBRATION */
+.cake-section{padding:110px 7%;text-align:center;background:linear-gradient(145deg,#eee2fb,#f8f2ff);border-bottom:1px solid var(--line)}
+.cake-section h2,.letter-section h2{font-family:"DM Serif Display",serif;font-size:clamp(3rem,7vw,6rem);line-height:.9;font-weight:400}
+.cake-section h2 em,.letter-intro h2 em{color:var(--lavender-dark);font-style:italic}
+.cake-intro{max-width:650px;margin:24px auto 45px;font-family:"Playfair Display",serif;font-size:18px;line-height:1.7;color:var(--muted)}
+.cake-stage{height:390px;position:relative;display:grid;place-items:center;perspective:900px}
+.cake{width:300px;height:190px;position:relative;transform:translateY(30px);filter:drop-shadow(0 20px 25px rgba(72,42,93,.18))}
+.cake-top{position:absolute;top:0;left:15px;width:270px;height:100px;border-radius:50%;background:linear-gradient(145deg,#d6b5f0,#a873cf);border:3px solid #8151a7;z-index:3}
+.cake-writing{font-family:"DM Serif Display",serif;color:#fff;font-size:25px;letter-spacing:.12em;margin-top:35px;text-shadow:0 2px 6px rgba(48,24,67,.25)}
+.cake-cream{position:absolute;top:70px;left:20px;width:260px;height:40px;background:#f8f1ff;border-radius:50%;z-index:2}
+.cake-body{position:absolute;top:60px;left:20px;width:260px;height:105px;border-radius:20px 20px 35px 35px;background:linear-gradient(90deg,#a873cf,#cba8e8,#a873cf);z-index:1;overflow:hidden}
+.cake-edge{height:14px;background:#f7efff;border-radius:50%;margin-top:5px}
+.cake-message{font-family:"Playfair Display",serif;color:#fff;font-size:13px;letter-spacing:.08em;margin-top:45px}
+.cake-plate{position:absolute;bottom:0;left:-10px;width:320px;height:20px;border-radius:50%;background:#d9c3ed;border:2px solid #9b70bb}
+.candle{position:absolute;width:13px;height:48px;background:#f8eaff;border:2px solid #8c5cad;border-radius:5px;top:-38px;z-index:5}
+.candle span{position:absolute;width:10px;height:15px;border-radius:50% 50% 45% 45%;background:#f3c77c;left:-1px;top:-16px;box-shadow:0 0 18px #e7b5ff}
+.c1{left:75px}.c2{left:128px}.c3{left:181px}
+.knife{position:absolute;font-size:50px;right:24%;top:38%;transform:rotate(-35deg);opacity:0;transition:1s cubic-bezier(.2,.8,.2,1);z-index:10}
+.cake-stage.cut .knife{opacity:1;transform:rotate(-35deg) translate(-75px,55px)}
+.cake-cut-line{position:absolute;width:4px;height:120px;background:#fff;opacity:0;box-shadow:0 0 18px #d3a5ee;transform:rotate(8deg);transition:.5s;top:135px;left:50%}
+.cake-stage.cut .cake-cut-line{opacity:.8}
+.cake-stage.cut .cake{animation:cakeShake .5s ease .8s}
+@keyframes cakeShake{25%{transform:translateY(30px) rotate(-1deg)}75%{transform:translateY(30px) rotate(1deg)}}
+.cake-btn,.open-letter{border:1px solid #8e5bb0;background:#76509a;color:#fff;padding:15px 24px;border-radius:30px;letter-spacing:.12em;font-size:10px;cursor:pointer;transition:.3s;box-shadow:0 8px 25px rgba(89,48,119,.18)}
+.cake-btn:hover,.open-letter:hover{background:#5d3b7e;transform:translateY(-2px)}
+.cake-reveal{margin-top:28px;opacity:0;transform:translateY(10px);transition:1s;font-family:"Playfair Display",serif;font-size:19px}
+.cake-reveal.show{opacity:1;transform:none}
+.cake-reveal span{display:block;color:var(--muted)}
+.cake-reveal strong{display:block;color:var(--lavender-dark);font-family:"DM Serif Display",serif;font-size:30px;font-weight:400;margin-top:5px}
+
+/* PAPER LETTER */
+.letter-section{padding:110px 6%;background:#241a2d;color:#f8f2ff;min-height:100vh;text-align:center}
+.letter-intro{max-width:720px;margin:0 auto 50px}
+.letter-intro .kicker{color:#cba6ed}
+.letter-intro h2{font-family:"DM Serif Display",serif;font-size:clamp(3rem,7vw,6rem);line-height:.9;font-weight:400}
+.letter-intro p{margin-top:22px;color:#c0b5c8;font-family:"Playfair Display",serif;font-size:18px}
+.letter-envelope{max-width:800px;margin:auto;position:relative;min-height:690px;cursor:default}
+.envelope-back{position:absolute;inset:45px 0 0;background:linear-gradient(145deg,#71518a,#4a345b);border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.envelope-flap{position:absolute;left:0;right:0;top:45px;height:220px;background:#806198;clip-path:polygon(0 0,100% 0,50% 100%);z-index:5;transform-origin:top;transition:1s cubic-bezier(.2,.75,.2,1);pointer-events:none}
+.envelope-front{position:absolute;left:0;right:0;bottom:0;height:230px;background:#644675;clip-path:polygon(0 100%,50% 0,100% 100%);z-index:4;pointer-events:none}
+.letter-paper{position:absolute;z-index:3;left:6%;right:6%;top:95px;min-height:650px;background:#fffaf0;color:#332a35;text-align:left;padding:55px 8%;box-shadow:0 12px 45px rgba(0,0,0,.3);transform:translateY(310px) rotate(.4deg);transition:1.35s cubic-bezier(.2,.85,.2,1);overflow:hidden}
+.letter-paper:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(112,69,155,.07) 32px);pointer-events:none}
+.letter-paper:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 10%,rgba(181,139,218,.12),transparent 22%);pointer-events:none}
+.letter-paper>*{position:relative;z-index:1}
+.letter-paper h3{font-family:"DM Serif Display",serif;font-size:36px;font-weight:400;margin:20px 0 28px}
+.paper-date{font-size:9px;letter-spacing:.2em;color:#8d719e}
+.letter-paper p{font-family:"Playfair Display",serif;font-size:16px;line-height:1.85;margin:0 0 20px}
+.letter-paper strong{color:#76509a}
+.final-line{text-align:center!important;font-family:"DM Serif Display",serif!important;font-size:26px!important;line-height:1.35!important;color:#70459b;margin-top:35px!important}
+.letter-sign{text-align:right;font-family:"Playfair Display",serif;font-style:italic;font-size:18px;margin-top:40px}
+.letter-sign span{font-family:"DM Serif Display",serif;font-style:normal;font-size:28px;color:#70459b}
+.open-letter{position:absolute;z-index:8;left:50%;bottom:42px;transform:translateX(-50%);white-space:nowrap}
+.letter-envelope.open .envelope-flap{transform:rotateX(180deg);z-index:2}
+.letter-envelope.open .letter-paper{transform:translateY(-10px) rotate(.4deg);z-index:6}
+.letter-envelope.open .open-letter{opacity:0;pointer-events:none}
+@media(max-width:720px){
+ .cake-stage{height:330px}.cake{transform:scale(.82) translateY(30px)}
+ .cake-stage.cut .cake{animation:none}
+ .letter-paper{padding:40px 7%;top:80px;min-height:760px}
+ .letter-envelope{min-height:800px}
+ .envelope-flap{top:30px;height:180px}.envelope-back{top:30px}
+}
+
+
+
+ .paper-opening{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;
+ z-index:100000!important;background:linear-gradient(135deg,#25172f,#70459b);
+ display:flex!important;align-items:center;justify-content:center;padding:24px;
+ overflow:hidden;opacity:1;visibility:visible;pointer-events:auto;
+ transition:opacity .7s ease,visibility .7s ease;
+}
+.paper-opening.hidden{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.paper-card{
+ width:min(720px,92vw);min-height:560px;padding:70px 10%;
+ background:repeating-linear-gradient(to bottom,rgba(112,69,155,.055) 0,rgba(112,69,155,.055) 1px,transparent 1px,transparent 32px),#fbf8ff;
+ border:1px solid rgba(112,69,155,.18);box-shadow:0 30px 90px rgba(10,5,16,.5);
+ display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+ position:relative;transform:translateY(0) rotate(-1deg);
+ transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .7s ease;
+}
+.paper-card:before{content:"";position:absolute;inset:18px;border:1px solid rgba(112,69,155,.13);pointer-events:none}
+.paper-opening.opened .paper-card{transform:translateY(-120vh) rotate(3deg);opacity:0}
+.paper-line{font-size:9px;letter-spacing:.3em;color:#70459b;margin-bottom:26px}
+.paper-card h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(3rem,7vw,6rem);line-height:.88;margin-bottom:30px}
+.paper-card h2 em{color:#a875d8}
+.paper-card p{font-family:"Playfair Display",serif;color:#675c70;font-size:17px;line-height:1.65;max-width:500px;margin:5px 0}
+.paper-card button{margin-top:30px;border:0;background:#70459b;color:#fff;padding:16px 30px;font-size:10px;letter-spacing:.18em;cursor:pointer;border-radius:999px;box-shadow:0 10px 25px rgba(112,69,155,.28);position:relative;z-index:20}
+.paper-card button:hover{background:#5d3883;transform:translateY(-2px)}
+.cake-section{padding:105px 7%;background:linear-gradient(135deg,#f7f1ff,#e9ddff);text-align:center;border-bottom:1px solid var(--line)}
+.cake-section h2{font-family:"DM Serif Display",serif;font-size:clamp(3rem,7vw,6rem);line-height:.9;font-weight:400}
+.cake-section h2 em{color:#70459b}
+.cake-intro{max-width:650px;margin:25px auto 0;font-family:"Playfair Display",serif;font-size:17px;line-height:1.7;color:#65596e}
+.cake-stage{margin:45px auto 0;max-width:760px;min-height:430px;position:relative;display:grid;place-items:center}
+.cake{width:330px;height:235px;position:relative;margin-top:20px;filter:drop-shadow(0 18px 18px rgba(82,48,105,.18));animation:cakeFloat 3s ease-in-out infinite}
+.plate{position:absolute;bottom:0;left:20px;width:290px;height:25px;background:#cdb6e6;border-radius:50%}
+.cake-body{position:absolute;left:48px;bottom:25px;width:234px;height:115px;background:linear-gradient(#c9a5e9,#a875d8);border-radius:12px 12px 28px 28px}
+.icing{position:absolute;z-index:3;left:42px;top:67px;width:246px;height:65px;background:#fff7ff;border-radius:18px 18px 30px 30px;box-shadow:inset 0 -8px #e2cef4}
+.cake-top{position:absolute;z-index:4;left:43px;top:48px;width:244px;height:65px;border-radius:50%;background:#faf3ff;border:5px solid #b88bdc;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"DM Serif Display",serif;color:#70459b;font-size:24px;line-height:1}
+.cake-top small{font-family:Inter,sans-serif;font-size:7px;letter-spacing:.15em;margin-top:7px;color:#8d709e}
+.candle{position:absolute;z-index:5;bottom:143px;width:12px;height:48px;background:linear-gradient(90deg,#c49be7,#f3ddff,#b67dd3);border-radius:5px}
+.c1{left:112px}.c2{left:159px}.c3{left:206px}
+.candle span{position:absolute;width:8px;height:13px;border-radius:50% 50% 50% 0;background:#9a59c8;top:-13px;left:2px;transform:rotate(45deg);box-shadow:0 0 14px #b67dd3;animation:flame 1s infinite alternate}
+.cake-spark{position:absolute;color:#8f5db9;font-size:26px;animation:spark 2s infinite}.s1{left:18%;top:25%}.s2{right:18%;top:35%}
+.cake-btn{margin-top:20px;position:absolute;bottom:10px;border:1px solid #70459b;background:#70459b;color:white;padding:14px 25px;font-size:10px;letter-spacing:.18em;cursor:pointer}
+.cake-note{position:absolute;bottom:-30px;color:#70459b;font-family:"Playfair Display",serif;font-style:italic;font-size:15px}
+.cake-stage.cut .c1{transform:rotate(-18deg) translate(-10px,-12px)}.cake-stage.cut .c3{transform:rotate(18deg) translate(10px,-12px)}.cake-stage.cut .cake{animation:cakeCelebrate .8s ease}
+.letter-paper{max-width:780px;margin:45px auto 0;background:#fbf8ff;padding:65px clamp(25px,8vw,85px);box-shadow:0 18px 55px rgba(71,43,88,.14);text-align:left;position:relative}
+.letter-paper:before{content:"";position:absolute;inset:15px;border:1px solid rgba(112,69,155,.12);pointer-events:none}
+.hand-date{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#8b7099;margin-bottom:35px}
+.letter-paper p{font-family:"Playfair Display",serif;font-size:17px;line-height:1.95;color:#4f4655;margin:0 0 24px}
+.letter-paper strong{color:#70459b}.letter-paper .big-line{text-align:center;font-size:23px;color:#70459b;padding:20px 0}.letter-paper em{font-style:italic}
+to{opacity:1;transform:rotate(-1deg)}}}
+@keyframes cakeFloat{50%{transform:translateY(-7px)}}@keyframes cakeCelebrate{50%{transform:scale(1.05)}}@keyframes flame{to{transform:rotate(45deg) scale(1.15)}}@keyframes spark{50%{transform:translateY(-12px) rotate(12deg);opacity:.5}}
+
+
+.photo, .snap img {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(168,117,216,.28), transparent 34%),
+    linear-gradient(135deg,#eee3fb,#d8c2ef);
+}
+.photo img, .snap img { color:transparent; }
+
+
+.missing-photo{display:grid!important;place-items:center}
+.photo-placeholder{font-family:"Playfair Display",serif;color:#70459b;font-size:18px;font-style:italic;letter-spacing:.08em}
+
+
+.cake-btn, #openLetter {
+  position:relative;
+  z-index:50;
+  pointer-events:auto;
+  cursor:pointer;
+}
+.cake-confetti{
+  position:absolute;
+  z-index:60;
+  color:#d9b4f4;
+  font-size:18px;
+  pointer-events:none;
+  animation:cakeConfetti 1.7s ease-out forwards;
+}
+@keyframes cakeConfetti{
+  0%{opacity:1;transform:translate(0,0) scale(1)}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(360deg) scale(.5)}
+}
+.paper-opening, .cake-section {
+  position:relative;
+}
+
+.paper-opening{
+  z-index:9999;
+  position:relative;
+  transition:opacity .7s ease, visibility .7s ease;
+}
+.paper-opening.opened{
+  pointer-events:none;
+}
+.paper-opening.hidden{
+  opacity:0;
+  visibility:hidden;
+  display:none !important;
+}
+.paper-card{
+  z-index:2;
+}
+.paper-card button{
+  position:relative;
+  z-index:5;
+  pointer-events:auto !important;
+}
+
+
+/* FINAL CLEANUP: disable legacy envelope artwork */
+.letter-envelope{
+  position:static!important;
+  min-height:0!important;
+  height:auto!important;
+  display:block!important;
+  overflow:visible!important;
+  background:transparent!important;
+}
+.letter-envelope .envelope-back,
+.letter-envelope .envelope-flap,
+.letter-envelope .envelope-front{
+  display:none!important;
+}
+.letter-envelope .letter-paper{
+  position:relative!important;
+  left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+  width:100%!important;height:auto!important;min-height:0!important;
+  transform:none!important;overflow:visible!important;z-index:auto!important;
+}
+
+
+.paper-opening{
+  position:fixed!important;
+  top:0!important;left:0!important;right:0!important;bottom:0!important;
+  width:100vw!important;height:100vh!important;
+  z-index:2147483647!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:linear-gradient(135deg,#25172f 0%,#70459b 100%)!important;
+  opacity:1!important;visibility:visible!important;
+  pointer-events:auto!important;
+}
+.paper-opening.hidden{
+  display:none!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+
+
+/* ===== FINAL BUG-FIXED LETTER SYSTEM ===== */
+.letter-section{
+  position:relative!important;
+  isolation:isolate!important;
+}
+.letter-envelope{
+  position:relative!important;
+  width:min(800px,100%)!important;
+  height:auto!important;
+  min-height:690px!important;
+  margin:45px auto 80px!important;
+  overflow:visible!important;
+}
+.letter-envelope > .envelope-back{
+  position:absolute!important;
+  inset:45px 0 0!important;
+  display:block!important;
+  z-index:1!important;
+  background:linear-gradient(145deg,#71518a,#4a345b)!important;
+  border-radius:5px!important;
+}
+.letter-envelope > .letter-paper{
+  position:absolute!important;
+  left:6%!important;
+  right:6%!important;
+  top:95px!important;
+  width:auto!important;
+  max-width:none!important;
+  min-height:650px!important;
+  height:auto!important;
+  margin:0!important;
+  z-index:3!important;
+  background:#fffaf0!important;
+  color:#332a35!important;
+  padding:55px 8%!important;
+  transform:translateY(310px) rotate(.4deg)!important;
+  transition:transform 1.35s cubic-bezier(.2,.85,.2,1)!important;
+  overflow:hidden!important;
+}
+.letter-envelope > .envelope-flap{
+  position:absolute!important;
+  left:0!important;
+  right:0!important;
+  top:45px!important;
+  height:220px!important;
+  display:block!important;
+  z-index:5!important;
+  background:linear-gradient(145deg,#806198,#674477)!important;
+  clip-path:polygon(0 0,100% 0,50% 100%)!important;
+  transform-origin:top!important;
+  transform:rotateX(0deg)!important;
+  transition:transform 1s cubic-bezier(.2,.75,.2,1)!important;
+  pointer-events:none!important;
+}
+.letter-envelope > .envelope-front{
+  position:absolute!important;
+  left:0!important;
+  right:0!important;
+  bottom:0!important;
+  height:230px!important;
+  display:block!important;
+  z-index:4!important;
+  background:#644675!important;
+  clip-path:polygon(0 100%,50% 0,100% 100%)!important;
+  pointer-events:none!important;
+}
+.letter-envelope > .open-letter{
+  position:absolute!important;
+  left:50%!important;
+  bottom:42px!important;
+  z-index:10!important;
+  display:block!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  transform:translateX(-50%)!important;
+  background:#76509a!important;
+  color:#fff!important;
+  border:1px solid #a875d8!important;
+  padding:15px 24px!important;
+  border-radius:999px!important;
+  cursor:pointer!important;
+  white-space:nowrap!important;
+}
+.letter-envelope > .open-letter:disabled{
+  cursor:default!important;
+}
+.letter-envelope.open > .envelope-flap{
+  transform:rotateX(180deg)!important;
+  z-index:2!important;
+}
+.letter-envelope.open > .letter-paper{
+  transform:translateY(-15px) rotate(.4deg)!important;
+  z-index:6!important;
+}
+.letter-envelope.open > .open-letter{
+  opacity:0!important;
+  pointer-events:none!important;
+}
+@media(max-width:720px){
+  .letter-envelope{height:auto!important;min-height:760px!important;margin-bottom:80px!important}
+  .letter-envelope > .letter-paper{
+    left:3%!important;right:3%!important;top:80px!important;
+    min-height:720px!important;padding:40px 7%!important
+  }
+  .letter-envelope > .envelope-flap{top:30px!important;height:180px!important}
+  .letter-envelope > .envelope-back{top:30px!important}
+  .letter-envelope > .envelope-front{height:210px!important}
+  .letter-envelope > .open-letter{bottom:35px!important}
+}
+
+
+/* Prevent the following section from covering the long letter. */
+.letter-envelope .letter-paper{
+  overflow:visible!important;
+}
+.letter-section{
+  overflow:visible!important;
+}
+.cake-section{
+  position:relative!important;
+  z-index:1!important;
+}
+
+
+/* ===== STABLE LETTER SYSTEM: NO OVERLAP ===== */
+.letter-section{
+  position:relative!important;
+  background:#241a2d!important;
+  color:#f8f2ff!important;
+  overflow:visible!important;
+  isolation:isolate!important;
+}
+.letter-envelope{
+  width:min(800px,100%)!important;
+  margin:45px auto 0!important;
+  position:relative!important;
+  min-height:0!important;
+  height:auto!important;
+  overflow:visible!important;
+}
+.envelope-visual{
+  height:260px!important;
+  position:relative!important;
+  overflow:visible!important;
+  margin-bottom:0!important;
+}
+.envelope-back{
+  position:absolute!important;
+  left:0!important;right:0!important;top:35px!important;bottom:0!important;
+  display:block!important;
+  background:linear-gradient(145deg,#71518a,#4a345b)!important;
+  border-radius:8px!important;
+  box-shadow:0 25px 70px rgba(0,0,0,.38)!important;
+  z-index:1!important;
+}
+.envelope-front{
+  position:absolute!important;
+  left:0!important;right:0!important;bottom:0!important;
+  height:155px!important;
+  display:block!important;
+  background:#644675!important;
+  clip-path:polygon(0 100%,50% 15%,100% 100%)!important;
+  z-index:4!important;
+  pointer-events:none!important;
+}
+.envelope-flap{
+  position:absolute!important;
+  left:0!important;right:0!important;top:35px!important;
+  height:180px!important;
+  display:block!important;
+  background:linear-gradient(145deg,#8a66a2,#6a477c)!important;
+  clip-path:polygon(0 0,100% 0,50% 100%)!important;
+  transform-origin:top center!important;
+  transform:rotateX(0deg)!important;
+  transition:transform 1s cubic-bezier(.2,.75,.2,1)!important;
+  z-index:6!important;
+  pointer-events:none!important;
+}
+.envelope-seal{
+  position:absolute!important;
+  z-index:8!important;
+  left:50%!important;
+  top:136px!important;
+  transform:translate(-50%,-50%)!important;
+  width:48px!important;height:48px!important;
+  border-radius:50%!important;
+  display:grid!important;place-items:center!important;
+  background:#a875d8!important;
+  color:#fff!important;
+  box-shadow:0 8px 25px rgba(168,117,216,.3)!important;
+  transition:opacity .4s ease,transform .4s ease!important;
+}
+.open-letter{
+  position:absolute!important;
+  z-index:20!important;
+  left:50%!important;
+  bottom:23px!important;
+  transform:translateX(-50%)!important;
+  display:block!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  border:1px solid #b98be0!important;
+  background:#76509a!important;
+  color:#fff!important;
+  padding:15px 25px!important;
+  border-radius:999px!important;
+  font-size:10px!important;
+  letter-spacing:.15em!important;
+  cursor:pointer!important;
+  white-space:nowrap!important;
+  box-shadow:0 10px 28px rgba(89,48,119,.28)!important;
+}
+.open-letter:hover{
+  background:#8b60ad!important;
+}
+.letter-paper{
+  position:relative!important;
+  left:auto!important;right:auto!important;top:auto!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  background:#fffaf0!important;
+  color:#332a35!important;
+  box-shadow:0 18px 55px rgba(0,0,0,.24)!important;
+  overflow:hidden!important;
+  opacity:0!important;
+  max-height:0!important;
+  transform:translateY(-20px)!important;
+  transition:
+    max-height 1.4s ease,
+    opacity .65s ease .2s,
+    transform 1s cubic-bezier(.2,.85,.2,1)!important;
+}
+.letter-paper > *{
+  margin-left:8%!important;
+  margin-right:8%!important;
+}
+.letter-paper .paper-date{
+  padding-top:55px!important;
+}
+.letter-paper .letter-sign{
+  padding-bottom:55px!important;
+}
+.letter-envelope.open .envelope-flap{
+  transform:rotateX(180deg)!important;
+}
+.letter-envelope.open .envelope-seal{
+  opacity:0!important;
+  transform:translate(-50%,-50%) scale(.7)!important;
+}
+.letter-envelope.open .letter-paper{
+  max-height:6000px!important;
+  opacity:1!important;
+  transform:translateY(0)!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+}
+.letter-envelope.open .open-letter{
+  opacity:0!important;
+  pointer-events:none!important;
+}
+.cake-section{
+  position:relative!important;
+  z-index:2!important;
+  clear:both!important;
+}
+.photobooth{
+  position:relative!important;
+  z-index:3!important;
+  clear:both!important;
+  isolation:isolate!important;
+  overflow:visible!important;
+}
+.snap{
+  position:relative!important;
+  z-index:1!important;
+}
+@media(max-width:720px){
+  .envelope-visual{height:235px!important}
+  .envelope-flap{top:30px!important;height:155px!important}
+  .envelope-back{top:30px!important}
+  .envelope-front{height:140px!important}
+  .envelope-seal{top:118px!important}
+  .open-letter{bottom:18px!important}
+  .letter-paper > *{margin-left:7%!important;margin-right:7%!important}
+  .letter-paper .paper-date{padding-top:40px!important}
+  .letter-paper .letter-sign{padding-bottom:40px!important}
+}
+
+
+/* ===== ONE-TIME FINAL LETTER FIX ===== */
+.letter-section{
+  background:#241a2d!important;
+  color:#f8f2ff!important;
+  padding:110px 6% 120px!important;
+  overflow:visible!important;
+  position:relative!important;
+}
+.letter-intro{
+  max-width:800px!important;
+  margin:0 auto 45px!important;
+  text-align:center!important;
+}
+.letter-intro .kicker{color:#c9a2ee!important}
+.letter-intro h2{
+  font-family:"DM Serif Display",serif!important;
+  font-size:clamp(3rem,7vw,6rem)!important;
+  line-height:.9!important;
+  font-weight:400!important;
+  margin-bottom:22px!important;
+}
+.letter-intro h2 em{color:#c9a2ee!important}
+.letter-intro p{
+  font-family:"Playfair Display",serif!important;
+  color:#c9bfce!important;
+  font-size:17px!important;
+}
+
+.letter-wrap{
+  width:min(800px,100%)!important;
+  margin:0 auto!important;
+  position:relative!important;
+  overflow:visible!important;
+}
+
+.envelope-visual{
+  width:100%!important;
+  height:270px!important;
+  position:relative!important;
+  margin:0!important;
+}
+.envelope-back{
+  position:absolute!important;
+  inset:45px 0 0!important;
+  display:block!important;
+  background:linear-gradient(145deg,#71518a,#4a345b)!important;
+  border-radius:7px!important;
+  box-shadow:0 25px 65px rgba(0,0,0,.35)!important;
+}
+.envelope-flap{
+  position:absolute!important;
+  left:0!important;right:0!important;top:45px!important;
+  height:185px!important;
+  display:block!important;
+  background:linear-gradient(145deg,#8965a1,#69477d)!important;
+  clip-path:polygon(0 0,100% 0,50% 100%)!important;
+  transform-origin:50% 0%!important;
+  transform:rotateX(0deg)!important;
+  transition:transform 1s cubic-bezier(.2,.75,.2,1)!important;
+  z-index:5!important;
+  pointer-events:none!important;
+}
+.envelope-front{
+  position:absolute!important;
+  left:0!important;right:0!important;bottom:0!important;
+  height:155px!important;
+  display:block!important;
+  background:#644675!important;
+  clip-path:polygon(0 100%,50% 14%,100% 100%)!important;
+  z-index:6!important;
+  pointer-events:none!important;
+}
+.envelope-seal{
+  position:absolute!important;
+  left:50%!important;top:135px!important;
+  transform:translate(-50%,-50%)!important;
+  width:50px!important;height:50px!important;
+  border-radius:50%!important;
+  display:grid!important;place-items:center!important;
+  background:#a875d8!important;color:#fff!important;
+  z-index:8!important;
+  box-shadow:0 8px 25px rgba(168,117,216,.28)!important;
+  transition:opacity .4s ease,transform .4s ease!important;
+}
+.open-letter{
+  position:absolute!important;
+  left:50%!important;bottom:20px!important;
+  transform:translateX(-50%)!important;
+  z-index:20!important;
+  border:1px solid #b98be0!important;
+  background:#76509a!important;
+  color:#fff!important;
+  padding:15px 27px!important;
+  border-radius:999px!important;
+  font-size:10px!important;
+  letter-spacing:.16em!important;
+  cursor:pointer!important;
+  white-space:nowrap!important;
+  box-shadow:0 10px 28px rgba(89,48,119,.28)!important;
+}
+.open-letter:hover{
+  background:#8c61ad!important;
+  transform:translateX(-50%) translateY(-2px)!important;
+}
+
+.letter-paper{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:52px 8% 60px!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:0!important;
+  overflow:hidden!important;
+  opacity:0!important;
+  background:#fffaf0!important;
+  color:#332a35!important;
+  box-shadow:0 16px 48px rgba(0,0,0,.28)!important;
+  transform:translateY(-15px)!important;
+  transition:max-height 1.8s ease,opacity .65s ease,transform 1s ease!important;
+}
+.letter-paper > *{
+  margin-left:0!important;
+  margin-right:0!important;
+}
+.letter-paper .paper-date{
+  padding-top:0!important;
+}
+.letter-paper .letter-sign{
+  padding-bottom:0!important;
+}
+
+.letter-wrap.open .envelope-flap{
+  transform:rotateX(180deg)!important;
+}
+.letter-wrap.open .envelope-seal{
+  opacity:0!important;
+  transform:translate(-50%,-50%) scale(.7)!important;
+}
+.letter-wrap.open .letter-paper{
+  max-height:7000px!important;
+  opacity:1!important;
+  transform:translateY(0)!important;
+}
+.letter-wrap.open .open-letter{
+  opacity:0!important;
+  pointer-events:none!important;
+}
+
+.cake-section{
+  clear:both!important;
+  position:relative!important;
+  z-index:10!important;
+  margin-top:0!important;
+}
+
+.photobooth{
+  clear:both!important;
+  position:relative!important;
+  z-index:20!important;
+  overflow:visible!important;
+}
+.booth-grid{
+  position:relative!important;
+  z-index:1!important;
+}
+.snap{
+  position:relative!important;
+  z-index:1!important;
+  transform:rotate(var(--r))!important;
+}
+@media(max-width:720px){
+  .letter-section{padding:80px 5% 95px!important}
+  .envelope-visual{height:235px!important}
+  .envelope-flap{top:30px!important;height:160px!important}
+  .envelope-back{top:30px!important}
+  .envelope-front{height:135px!important}
+  .envelope-seal{top:115px!important}
+  .open-letter{bottom:16px!important}
+  .letter-paper{padding:40px 7% 45px!important}
+}
+
+
+.image-missing{position:relative!important;background:linear-gradient(135deg,#eee3fb,#d8c2ef)!important}
+.image-missing-text{position:absolute;inset:0;display:grid;place-items:center;color:#70459b;font-family:"Playfair Display",serif;font-size:16px;font-style:italic;letter-spacing:.08em}
+
+</style>
+</head>
+<body style="overflow-x:hidden;overflow-y:auto;">
+<div class="page">
+
+<section class="cover">
+  <div class="cover-inner">
+    <div class="issue">A PERSONAL MAGAZINE · ISSUE NO. 08</div>
+    <h1>Eight<br><em>Chapters</em></h1>
+    <div class="deck">Eight months of becoming “us” — the ordinary days, the loud feelings, the distance, the reunions, and all the little things that became ours.</div>
+    <div class="date">22 December 2025 — 22 August 2026 · Riggu & Pigguuu</div>
+  </div>
+  <div class="scroll">turn the page ↓</div>
+</section>
+
+
+
+
+<section class="contents">
+  <div class="kicker">The contents</div>
+  <h2>Eight months.<br>Eight little worlds.</h2>
+  <div class="contents-grid">
+    <div><span>01 · December</span><span>19–22 Dec</span></div>
+    <div><span>02 · January</span><span>January 2026</span></div>
+    <div><span>03 · February</span><span>February 2026</span></div>
+    <div><span>04 · March</span><span>March 2026</span></div>
+    <div><span>05 · April</span><span>April 2026</span></div>
+    <div><span>06 · May</span><span>8–11 May</span></div>
+    <div><span>07 · June</span><span>June 2026</span></div>
+    <div><span>08 · July–August</span><span>14–16 Aug</span></div>
+  </div>
+</section>
+
+<!-- 01 -->
+<section class="chapter">
+ <div class="chapter-head"><div><div class="kicker">Chapter one</div><h2>The beginning<br>that felt easy.</h2></div><div class="chapter-number">01</div></div>
+ <div class="chapter-body">
+  <div>
+   <div class="chapter-date">19–21 December 2025 · Campal, Goa<br>22 December 2025 · The YES</div>
+   <p class="message">I sometimes think about how strange it is that a few ordinary days can change the direction of your whole life. Nothing about those first days looked like the beginning of a story. But somehow, being around you felt easy in a way I hadn't expected. I went home carrying little pieces of those days in my head, and I didn't even realise then that I would keep coming back to them. <strong>19–21 December</strong> became the days I kept replaying in my head — the conversations, the laughter, the comfort of being around you. And then came 22 December, the day I asked you to be mine. Your “yes” quietly changed the meaning of everything that came after.</p>
+   <div class="pullquote">“Before you, and after you — somehow, everything felt different.”</div>
+  </div>
+  <div><div class="photo" data-num="01"><img src="december.jpg" alt="December"></div><div class="caption">The first frames of us · Campal, Goa</div></div>
+ </div>
+</section>
+
+<!-- 02 -->
+<section class="chapter">
+ <div class="chapter-head"><div><div class="kicker">Chapter two</div><h2>Learning<br>your little things.</h2></div><div class="chapter-number">02</div></div>
+ <div class="chapter-body">
+  <div><div class="photo" data-num="02"><img src="january.jpg" alt="January"></div><div class="caption">January · little routines, loud feelings</div></div>
+  <div>
+   <div class="chapter-date">January 2026 · The month after the beginning</div>
+   <p class="message">January is one of those months I can't point to one photograph and say, “this was it.” It was everything in between. The random texts, the good mornings, the conversations that went longer than they needed to, and the tiny things I started remembering about you without trying. I was slowly learning the person behind the smile, and somehow that made me like you even more. Good mornings. Random conversations. Learning your moods. Knowing when “I'm fine” didn't actually mean fine. Somewhere between all those ordinary moments, I stopped thinking of you as someone I was simply dating. <strong>You were becoming part of my everyday life.</strong></p>
+   <div class="pullquote">“Love started hiding inside the smallest routines.”</div>
+  </div>
+ </div>
+</section>
+
+<!-- 03 -->
+<section class="chapter">
+ <div class="chapter-head"><div><div class="kicker">Chapter three</div><h2>When the screen<br>wasn't enough.</h2></div><div class="chapter-number">03</div></div>
+ <div class="chapter-body">
+  <div>
+   <div class="chapter-date">February 2026 · Private beach · Valentine’s Day</div>
+   <p class="message">February is when the person I had been seeing through a screen finally felt completely real beside me. I remember the private beach, the conversations, Valentine's Day and our first kiss. It wasn't some perfect scene. There were people around, disturbances, awkwardness — everything that makes a real moment real. And honestly, I wouldn't change that. I would rather have our imperfect memory than someone else's perfect one. It wasn't some movie scene. <strong>It was better because it was real.</strong> I remember looking at you and thinking that after all those calls and screens, you were finally right there.</p>
+   <div class="pullquote">“Your face was always better than any camera could ever show.”</div>
+  </div>
+  <div><div class="photo" data-num="03"><img src="february.jpg" alt="February"></div><div class="caption">February · private beach & our first kiss</div></div>
+ </div>
+</section>
+
+<!-- 04 -->
+<section class="chapter">
+ <div class="chapter-head"><div><div class="kicker">Chapter four</div><h2>The chapter<br>that felt real.</h2></div><div class="chapter-number">04</div></div>
+ <div class="chapter-body">
+  <div><div class="photo" data-num="04"><img src="march.jpg" alt="March"></div><div class="caption">March · Adilson Guest House · live-in days</div></div>
+  <div>
+   <div class="chapter-date">March 2026 · Adilson Guest House</div>
+   <p class="message">March showed me the version of us that doesn't fit inside a cute photograph. We were tired. We overthought. We misunderstood each other sometimes. But we also laughed, stayed close, made up and kept trying. That month quietly answered a question I didn't know I was asking: would I still choose you when things weren't easy? I realised I didn't even have to think about it. We stayed. We talked. We made up. And somewhere in those very normal, imperfect days, I understood something: <strong>this wasn't just a pretty love story anymore. It was real life — and I still wanted you in it.</strong></p>
+   <div class="pullquote">“We didn't just see the pretty sides of each other. We stayed for the real ones too.”</div>
+  </div>
+ </div>
+</section>
+
+<!-- 05 -->
+<section class="chapter">
+ <div class="chapter-head"><div><div class="kicker">Chapter five</div><h2>The month<br>of missing you.</h2></div><div class="chapter-number">05</div></div>
+ <div class="chapter-body">
+  <div>
+   <div class="chapter-date">April 2026 · Four months of us</div>
+   <p class="message">April was probably one of the hardest kinds of love — loving someone while wishing they were physically beside you. I missed you in stupid little moments. I wanted to tell you things face-to-face instead of through a screen. I wanted one proper hug instead of imagining one. But somehow, even with all that distance, you still felt like one of the closest people in my life. There were days when I just wanted to run to you and hold you for a little longer. But maybe that distance taught me something beautiful: <strong>missing someone can be painful and still be proof of how deeply they matter.</strong> Four months down, and I still wanted every version of the future with you.</p>
+   <div class="pullquote">“Distance never made you smaller in my life. It only made your absence louder.”</div>
+  </div>
+  <div><div class="photo" data-num="05"><img src="april.jpg" alt="April"></div><div class="caption">April · waiting, missing, choosing us</div></div>
+ </div>
+</section>
+
+<!-- 06 -->
+<section class="chapter">
+ <div class="chapter-head"><div><div class="kicker">Chapter six</div><h2>Love that<br>takes care.</h2></div><div class="chapter-number">06</div></div>
+ <div class="chapter-body">
+  <div><div class="photo" data-num="06"><img src="may.jpg" alt="May"></div><div class="caption">8–11 May · a trip we still remember</div></div>
+  <div>
+   <div class="chapter-date">8–11 May 2026 · 5-month chapter<br>9 May · the accident</div>
+   <p class="message">May is a chapter I remember with mixed feelings. We had our 8–11 May trip, but the 9th brought the accident and everything suddenly felt heavy. What I remember most now is not the fear of that moment. It's your care afterwards. You stayed emotionally present, helped me smile, and saw a softer, more childish side of me. That kind of care stays with a person. What stayed with me wasn't only what happened — it was how you cared for me afterwards. You gave me reasons to smile when I was drained, and you saw the childish side of me too. Sometimes love isn't a grand speech. Sometimes it's simply <strong>staying beside someone when they need you.</strong></p>
+   <div class="pullquote">“Some memories are remembered because of what happened. Some because of who stayed.”</div>
+  </div>
+ </div>
+</section>
+
+<!-- 07 -->
+<section class="chapter">
+ <div class="chapter-head"><div><div class="kicker">Chapter seven</div><h2>The quiet<br>between chapters.</h2></div><div class="chapter-number">07</div></div>
+ <div class="chapter-body">
+  <div>
+   <div class="chapter-date">June 2026 · Month seven</div>
+   <p class="message">June wasn't a movie scene, and maybe that's exactly why I want it here. It was life continuing. Messages, calls, random updates, small jokes, missing each other, checking in and knowing that someone was there. I think relationships are actually built in months like this — when nothing huge happens, but you still keep choosing the same person. June belongs to those quiet pieces. <strong>The kind of love that survives ordinary days is the kind I want to keep.</strong></p>
+   <div class="pullquote">“Not every beautiful memory needs a big event. Some just need us.”</div>
+  </div>
+  <div><div class="photo" data-num="07"><img src="june.jpg" alt="June"></div><div class="caption">June · another ordinary month that became ours</div></div>
+ </div>
+</section>
+
+<!-- 08 -->
+<section class="chapter">
+ <div class="chapter-head"><div><div class="kicker">Chapter eight</div><h2>The trip<br>that healed us.</h2></div><div class="chapter-number">08</div></div>
+ <div class="chapter-body">
+  <div><div class="photo" data-num="08"><img src="august.jpg" alt="August"></div><div class="caption">14–16 August · our beautiful little trip</div></div>
+  <div>
+   <div class="chapter-date">14–16 August 2026 · Eight-month chapter<br>Three days · a thousand little feelings</div>
+   <p class="message">August is the chapter I will probably remember whenever I need to remind myself what love can feel like after a difficult memory. We came into those three days emotionally tired from what had happened before. But somehow, little by little, we found our smiles again. You were there on time to pick me up. You rented the scooty yourself — and I remember feeling ridiculously proud of you. Then you gave me my <strong>first-ever bouquet</strong>, and for a moment I didn't know what to say. At the Airbnb came the Hot Wheels, the new T-shirt and that little jar full of things. I went out secretly, bought DIY supplies, decorated our room and made you a card. The next morning, the bouquet and the umbrella filled with rose petals were waiting for you. Watching your face when you opened your eyes is something I want to remember for a very long time. Then the cake, lunch, your birthday card for me, our cute pictures, shopping, the emotional conversations, and finally the goodbye. We came into that trip emotionally tired. <strong>We left it carrying a little more happiness.</strong></p>
+   <div class="pullquote">“Maybe the most beautiful part wasn't the trip. It was finding our smiles again.”</div>
+  </div>
+ </div>
+</section>
+
+
+
+
+<section class="letter-section" id="letterSection">
+  <div class="letter-intro">
+    <div class="kicker">A letter I would rather write than say</div>
+    <h2>For my Pigguuu,<br><em>from my whole heart.</em></h2>
+    <p>Some things sound too small when I try to say them out loud. So I wrote them down.</p>
+  </div>
+
+  <div class="letter-wrap" id="letterEnvelope">
+    <div class="envelope-visual" aria-hidden="true">
+      <div class="envelope-back"></div>
+      <div class="envelope-flap"></div>
+      <div class="envelope-front"></div>
+      <div class="envelope-seal">♥</div>
+    </div>
+
+    <button type="button" class="open-letter" id="openLetter">OPEN MY LETTER 💌</button>
+
+    <article class="letter-paper" id="letterPaper">
+      
+      
+      <div class="paper-date">22 AUGUST 2026 · EIGHT MONTHS</div>
+      <h3>My Pigguuu,</h3>
+
+      <p>I don't really know how to start a letter like this, because eight months doesn't feel like just eight months to me anymore. It feels like hundreds of little moments that somehow became one big part of my life.</p>
+
+      <p>I still remember <strong>19–21 December</strong> — those first days at Campal when everything felt strangely easy. And then 22 December, when I asked you to be mine and you said yes. I don't think either of us knew how many memories would come after that one little yes.</p>
+
+      <p>January taught me the quiet side of loving you. It was the small conversations, the good mornings, the random things we told each other, the little changes in your voice I slowly learned to notice. I started finding you in the ordinary parts of my day.</p>
+
+      <p>Then February came, and suddenly the screen wasn't enough anymore. The private beach, Valentine's Day, our first kiss — it wasn't perfect, and that's exactly why I remember it so much. It was ours. Real, messy, interrupted and beautiful.</p>
+
+      <p>March showed me something even more important. We saw each other tired, annoyed, emotional, silly and completely ourselves. We had moments that weren't pretty. But we stayed. We talked. We fixed things. And somewhere in that, I understood that I didn't only want the easy version of us. <strong>I wanted us in real life too.</strong></p>
+
+      <p>April was different. It was waiting. Missing you. Looking at the phone for your name. Wanting to close the distance with one impossible hug. It taught me that sometimes love is not about being beside someone every day. Sometimes it's about choosing them even when they aren't there.</p>
+
+      <p>May gave us another memory I will never forget. The 8–11 May trip, the accident on the 9th, and the way you took care of me afterwards. I remember the care more than anything else. You gave me reasons to smile when I was emotionally drained. You saw my childish side and still stayed close.</p>
+
+      <p>And then came August. <strong>14–16 August.</strong> Honestly, I think a part of me needed those three days more than I knew. You were there on time to pick me up. You rented the scooty yourself — and I was genuinely proud of you. Then you gave me my first-ever bouquet, and that tiny moment meant more to me than I could explain.</p>
+
+      <p>At the Airbnb, you gave me my first Hot Wheels, a new T-shirt and that little jar full of things. Later, while you were at home, I secretly went out, bought the DIY things, decorated the whole room and made a card for you. The next morning, when you closed your eyes and walked into that room, I was just waiting to see your reaction. When you opened your eyes and I opened the rose-petal umbrella, seeing you so happy and emotional made every little bit of effort worth it.</p>
+
+      <p>Then there was our customized cake, lunch, your birthday card for me, our cute pictures, shopping, the conversations, the support we gave each other and finally that goodbye. We had come into that trip carrying the weight of what happened before. We left with something lighter — <strong>more smiles, more love, and another memory that belongs only to us.</strong></p>
+
+      <p>So if you ever ask me what these eight months mean to me, I won't say just “eight months.” I will say: the first hello, the first yes, the first kiss, the difficult days, the waiting, the care, the surprises, the silly moments, the photographs, the goodbyes, and every time we chose to come back to each other.</p>
+
+      <p>I don't promise that every future day will be perfect. I don't think real love works that way. But I do want to keep learning you. I want to keep laughing with you. I want to keep making stupid little surprises for you. I want more ordinary mornings, more trips, more pictures, more cakes, more goodbyes that aren't really goodbyes.</p>
+
+      <p>And most of all, I want more chapters.</p>
+
+      <p class="final-line">Eight months down, Pigguuu.<br>And I still look at you and think,<br><em>“I'm really lucky this is us.”</em></p>
+
+      <div class="letter-sign">Always yours,<br><span>Riggu ❤️</span></div>
+    
+    
+    </article>
+  </div>
+</section>
+
+
+
+
+
+<section class="cake-section">
+  <div class="cake-wrap">
+    <div class="kicker">A little celebration · 8 months</div>
+    <h2>Eight months<br><em>deserve a cake.</em></h2>
+    <p class="cake-intro">Not because eight months is the end of anything — but because every month gave us another reason to celebrate choosing each other.</p>
+
+    <div class="cake-stage" id="cakeStage">
+      <div class="cake-glow"></div>
+      <div class="cake">
+        <div class="cake-top">
+          <div class="candle c1"><i></i></div>
+          <div class="candle c2"><i></i></div>
+          <div class="candle c3"><i></i></div>
+        </div>
+        <div class="cake-layer top-layer"></div>
+        <div class="cake-layer middle-layer"></div>
+        <div class="cake-layer bottom-layer"></div>
+        <div class="cake-base"></div>
+        <div class="cake-writing">8 MONTHS<br><span>PIGGUUU & RIGVED</span></div>
+      </div>
+    </div>
+
+    <button class="cake-btn" id="cakeBtn">CUT OUR 8-MONTH CAKE ✦</button>
+    <div class="cake-message" id="cakeMessage">
+      <span>22 DECEMBER 2025 → 22 AUGUST 2026</span>
+      <strong>Eight months of us. ❤️</strong>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="photobooth">
+ <div class="kicker">Bonus section · private roll</div>
+ <h2>Our<br>Photobooth</h2>
+ <p class="booth-intro">The magazine ends here. But these little frames don't. A separate wall of the moments that don't need captions — just us, being us.</p>
+ <div class="booth-grid">
+   <div class="snap" style="--r:-3deg"><img src="booth1.jpg" alt="Photobooth 1"><div class="label">frame one · us</div></div>
+   <div class="snap" style="--r:2deg"><img src="booth2.jpg" alt="Photobooth 2"><div class="label">frame two · silly</div></div>
+   <div class="snap" style="--r:-2deg"><img src="booth3.jpg" alt="Photobooth 3"><div class="label">frame three · happy</div></div>
+   <div class="snap" style="--r:3deg"><img src="booth4.jpg" alt="Photobooth 4"><div class="label">frame four · together</div></div>
+   <div class="snap" style="--r:2deg"><img src="booth5.jpg" alt="Photobooth 5"><div class="label">frame five · cute</div></div>
+   <div class="snap" style="--r:-3deg"><img src="booth6.jpg" alt="Photobooth 6"><div class="label">frame six · memory</div></div>
+   <div class="snap" style="--r:3deg"><img src="booth7.jpg" alt="Photobooth 7"><div class="label">frame seven · us</div></div>
+   <div class="snap" style="--r:-2deg"><img src="booth8.jpg" alt="Photobooth 8"><div class="label">frame eight · forever</div></div>
+ </div>
+</section>
+
+<div class="end">
+ <b>To be continued…</b>
+ <small>December 2025 → August 2026 · and every chapter after this</small>
+</div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const wrap = document.getElementById("letterEnvelope");
+  const open = document.getElementById("openLetter");
+
+  if (wrap && open) {
+    open.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      wrap.classList.add("open");
+      open.disabled = true;
+
+      // Wait until the paper animation is visibly complete, then bring
+      // the top of the letter into view.
+      setTimeout(function () {
+        const paper = document.getElementById("letterPaper");
+        if (paper) {
+          paper.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+        }
+      }, 1500);
+    });
+  }
+
+  const cakeButton = document.getElementById("cakeBtn");
+  const cakeStage = document.getElementById("cakeStage");
+
+  if (cakeButton && cakeStage) {
+    cakeButton.addEventListener("click", function () {
+      cakeStage.classList.add("cut");
+      cakeButton.textContent = "HAPPY 8 MONTHS, PIGGUUU ❤️";
+
+      for (let i = 0; i < 24; i++) {
+        const spark = document.createElement("span");
+        spark.className = "cake-confetti";
+        spark.textContent = ["✦", "♥", "✧", "·"][Math.floor(Math.random() * 4)];
+        spark.style.left = (35 + Math.random() * 30) + "%";
+        spark.style.top = (30 + Math.random() * 30) + "%";
+        spark.style.setProperty("--dx", (Math.random() * 260 - 130) + "px");
+        spark.style.setProperty("--dy", (Math.random() * 240 - 120) + "px");
+        cakeStage.appendChild(spark);
+        setTimeout(() => spark.remove(), 1800);
+      }
+    });
+  }
+
+  document.querySelectorAll("img").forEach(function (img) {
+    function placeholder() {
+      img.style.opacity = "0";
+      const parent = img.parentElement;
+      if (parent && !parent.querySelector(".photo-placeholder")) {
+        const p = document.createElement("div");
+        p.className = "photo-placeholder";
+        p.textContent = "YOUR PHOTO";
+        parent.appendChild(p);
+      }
+    }
+
+    img.addEventListener("error", placeholder);
+    if (img.complete && img.naturalWidth === 0) {
+      placeholder();
+    }
+  });
+});
+
+  document.querySelectorAll("img").forEach(function(img){
+    img.addEventListener("error", function(){
+      const card = img.closest(".photo, .snap, .photo-frame");
+      if (card) {
+        card.classList.add("image-missing");
+        let msg = card.querySelector(".image-missing-text");
+        if (!msg) {
+          msg = document.createElement("div");
+          msg.className = "image-missing-text";
+          msg.textContent = "IMAGE NOT FOUND";
+          card.appendChild(msg);
+        }
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
